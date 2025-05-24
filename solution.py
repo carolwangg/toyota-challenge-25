@@ -6,7 +6,7 @@ import time
 from ultralytics import YOLO
 
 # Variable for controlling which level of the challenge to test -- set to 0 for pure keyboard control
-challengeLevel = 1
+challengeLevel = 2
 
 # Set to True if you want to run the simulation, False if you want to run on the real robot
 is_SIM = True
@@ -66,8 +66,8 @@ def trial():
     turns = [(90, 1), (45, 1), (135, 1)]
     turn_index = 0
 
-    speed = 0.2
-    turnspeed = 0.05
+    speed = 1
+    turnspeed = 1
     
     while rclpy.ok():
         lidar_data = lidar.checkScan()
@@ -83,25 +83,25 @@ def trial():
         print(f"distance: {distance}")
         if distance < 0.5 and distance != -1:
             # Assuming can see tag
-            # print("wall collision")
-            # if tag_angle is not None:
-            #     # next action
-            #     print("do next action correct")
-            #     control.rotate(turns[turn_index])
-            #     turn_index += 1
+            print("wall collision")
+            if tag_angle is not None:
+                # next action
+                print("do next action correct")
+                control.rotate(turns[turn_index])
+                turn_index += 1
 
-            # else:
-            #     # adjust angle - wall collision
-            #     print("lidar correct")
-            #     while not tag_info:
-            #         control.set_cmd_vel(0, turnspeed)
-            #         tag_info = april_tag_detection()
+            else:
+                # adjust angle - wall collision
+                print("lidar correct")
+                while not tag_info:
+                    control.set_cmd_vel(0, turnspeed)
+                    tag_info = april_tag_detection()
             
             # Assuming can't see tag
             # next action
-            print("do next action correct")
-            control.rotate(turns[turn_index][0], turns[turn_index][1])
-            turn_index += 1
+            # print("do next action correct")
+            # control.rotate(turns[turn_index][0], turns[turn_index][1])
+            # turn_index += 1
         else:
             
             if tag_angle is not None:
@@ -109,7 +109,7 @@ def trial():
                     rotate_dir = -1
                 else:
                     rotate_dir = 1
-                tag_angle = abs(tag_angle) / 3# offset bc otherwise correction too large
+                tag_angle = abs(tag_angle) / 1# offset bc otherwise correction too large
                 control.rotate(tag_angle, rotate_dir)
                 print(f"turn to tag: {tag_angle}, {rotate_dir}")
             else:
@@ -149,9 +149,11 @@ try:
         #     # STOP SIGN TEST
             # camera_test()
             # print("img printed!")
-        #     # print(stop_sign_detection)
-        #     # if stop_sign_detection()[0]:
-        #     #     control.set_cmd_vel(0, 0, 3)
+            # print(stop_sign_detection)
+            # print(april_tag_detection)
+            # time.sleep(1)
+            # if stop_sign_detection()[0]:
+            #     control.set_cmd_vel(0, 0, 3)
             # tag_info = april_tag_detection()
             # if tag_info:
             #     tag_dist = april_tag_detection()[1]
@@ -174,9 +176,13 @@ try:
 
     if challengeLevel == 2:
         while rclpy.ok():
-            rclpy.spin_once(robot, timeout_sec=0.1)
-            time.sleep(0.1)
-            # Write your solution here for challenge level 2
+            camera_test()
+            print(stop_sign_detection)
+            time.sleep(1)
+            # if stop_sign_detection()[0]:
+            #     control.set_cmd_vel(0, 0, 3)
+            # time.sleep(0.1)
+
             
     if challengeLevel == 3:
         while rclpy.ok():
@@ -204,5 +210,3 @@ finally:
     robot.destroy_node()
     if rclpy.ok():
         rclpy.shutdown()
-
-
