@@ -27,15 +27,19 @@ lidar = Lidar(robot)
 if challengeLevel <= 2:
     control.start_keyboard_control()
     rclpy.spin_once(robot, timeout_sec=0.1)
-
 def collision_detection():
     myscan = lidar.checkScan()
-    lidardatafront = lidar.detect_obstacle_in_cone(myscan, 0.5, 0, 50)
+    lidardatafront = lidar.detect_obstacle_in_cone(myscan, 0.4, 0, 30)
     if lidardatafront[0] != -1:
         print(lidardatafront)
-        control.move_backward()
+        if control.robot.keyboard_listener:
+            control.stop_keyboard_control()
+        control.set_cmd_vel(-1.0, 0.0, 0.2)
         return True
     else:
+        if control.robot.keyboard_listener is None:
+            control.start_keyboard_control()
+
         return False
 try:
     if challengeLevel == 0:
