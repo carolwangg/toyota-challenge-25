@@ -66,7 +66,7 @@ def trial():
     turns = [(90, 1), (45, 1), (135, 1)]
     turn_index = 0
 
-    speed = 1
+    speed = 2
     turnspeed = 1
     
     while rclpy.ok():
@@ -96,6 +96,8 @@ def trial():
                 while not tag_info:
                     control.set_cmd_vel(0, turnspeed)
                     tag_info = april_tag_detection()
+                print("move towards tag")
+                control.set_cmd_vel(speed, 0, 2)
             
             # Assuming can't see tag
             # next action
@@ -116,7 +118,7 @@ def trial():
                 print("can't see tag")
             # Move forward
             print("move towards tag")
-            control.set_cmd_vel(speed, 0, 1)
+            control.set_cmd_vel(speed, 0, 2)
         print("sleep")
         time.sleep(0.5)
 
