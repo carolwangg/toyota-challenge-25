@@ -13,7 +13,7 @@ class IMU:
         ''' Waits until an IMU message is received and returns that message. '''
         self.robot.imu_future = rclpy.Future()
         self.robot.spin_until_future_completed(self.robot.imu_future)
-        return self.robot.last_imu_msg
+        return self.robot.last_imu_msg.orientation
 
     def rotation_angle(self, q : Quaternion) -> float:
         ''' Calculates the angle of rotation encoded in the quaternion. '''
