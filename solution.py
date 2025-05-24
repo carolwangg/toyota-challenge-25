@@ -48,7 +48,7 @@ try:
             # Write your solution here for challenge level 1
             # It is recommended you use functions for aspects of the challenge that will be resused in later challenges
             # For example, create a function that will detect if the robot is too close to a wall
-
+            
     if challengeLevel == 2:
         while rclpy.ok():
             rclpy.spin_once(robot, timeout_sec=0.1)
