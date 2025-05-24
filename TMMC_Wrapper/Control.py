@@ -112,7 +112,7 @@ class Control:
         msg.linear.x = linear_x
         msg.angular.z = angular_z
         self.robot.cmd_vel_publisher.publish(msg)
-
+    
     def stop_keyboard_input(self):
         ''' Disables the processing of keyboard inputs by setting the robot\'s input flag to false. '''
         self.robot.input = False
@@ -211,7 +211,9 @@ class Control:
             self.robot.stop_event.set()
         if hasattr(self, 'update_thread'):
             self.robot.update_thread.join()
-
+    def stop_robot(self):
+        self.send_cmd_vel(0.0, 0.0)
+        
     def move_forward(self):
         ''' Sends a command to move the robot forward at a speed scaled by the robot\'s constant speed control factor. '''
         self.send_cmd_vel(self.robot.CONST_speed_control, 0.0)

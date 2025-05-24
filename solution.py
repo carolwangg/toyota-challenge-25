@@ -28,7 +28,19 @@ if challengeLevel <= 2:
     control.start_keyboard_control()
     rclpy.spin_once(robot, timeout_sec=0.1)
 
-
+def collision_detector():
+    myscan = lidar.checkScan()
+    lidardata = lidar.detect_obstacle_in_cone(myscan, 0.5, 0, 50)
+    if lidardata[0] != -1:
+        print(lidardata)
+        control.stop_keyboard_control()
+        control.move_backward()
+        print("moving")
+        time.sleep(5)
+        control.stop_robot()
+        print("stopping")
+        control.start_keyboard_control()
+        print("regain control")
 try:
     if challengeLevel == 0:
         while rclpy.ok():
@@ -40,15 +52,19 @@ try:
         while rclpy.ok():
             rclpy.spin_once(robot, timeout_sec=0.1)
             time.sleep(0.1)
-
-            myscan = lidar.checkScan()
-            lidardata = lidar.detect_obstacle_in_cone(myscan, 0.5, 0, 50)
-            #if lidardata[0] != -1:
-            print(lidardata[0])
             # Write your solution here for challenge level 1
             # It is recommended you use functions for aspects of the challenge that will be resused in later challenges
             # For example, create a function that will detect if the robot is too close to a wall
+
+
+            collision_detector()
+            #control.stop_keyboard_control()
+            #print("moving")
+            #control.move_backward()
+            #time.sleep(10)
+            #control.stop_robot()
             
+
     if challengeLevel == 2:
         while rclpy.ok():
             rclpy.spin_once(robot, timeout_sec=0.1)
