@@ -47,6 +47,25 @@ def collision_action():
         control.set_cmd_vel(-1.0, 0.0, 0.3)
         time.sleep(0.3)
 
+def course_correction():
+    myscan = lidar.checkScan()
+    lidardatafront = lidar.detect_obstacle_in_cone(myscan, 0.6, 0, 30)
+    if lidardatafront[0] != -1:
+        print(lidardatafront)
+        if lidardatafront[0] > 0.3:
+            control.set_cmd_vel(0, 0.0, 0.3)
+            time.sleep(0.4)
+        else:
+            control.set_cmd_vel(-1.0, 0.0, 0.3)
+            time.sleep(0.3)
+        if abs(lidardatafront[1]) > 5:
+            if lidardatafront[1] > 0:
+                control.rotate(5, 1)
+                #turn left 5 degrees
+            else:
+                control.rotate(5, -1)
+                #turn right 5 degrees
+
 def stop_sign_detection():
     img = camera.rosImg_to_cv2()
     stop_sign_detected = camera.ML_predict_stop_sign(img)
@@ -57,6 +76,7 @@ def stop_sign_action():
     global seen_stop
     if stop_sign_detection():
         seen_stop = True
+
     if seen_stop and not stop_sign_detection():
         print("stopping")
         control.set_cmd_vel(0.0, 0.0, 3)
