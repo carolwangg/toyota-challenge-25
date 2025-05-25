@@ -80,7 +80,7 @@ class Control:
             rclpy.spin_until_future_complete(self.robot,action_completed_future)
             return action_completed_future.result()
 
-    def rotate(self, angle : float, direction : int):
+    def rotate(self, angle : float, direction : int, speed: float):
         ''' Continuously monitors the robot’s orientation using its IMU, issuing turning commands until the robot has rotated by the desired angle, then stops the rotation. '''
         q_initial = self.imu.checkImu().orientation
         _, _, yaw_start = self.imu.euler_from_quaternion(q_initial)
@@ -98,7 +98,7 @@ class Control:
             yaw_current_deg = math.degrees(yaw_current)
             current_diff = minimal_angle_diff(yaw_start_deg, yaw_current_deg)
             
-            self.send_cmd_vel(0.0, direction * 0.75)
+            self.send_cmd_vel(0.0, direction * speed)
             rclpy.spin_once(self.robot, timeout_sec=0.1)
         
         self.send_cmd_vel(0.0, 0.0)
