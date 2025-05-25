@@ -51,11 +51,17 @@ def stop_sign_detection():
     img = camera.rosImg_to_cv2()
     stop_sign_detected = camera.ML_predict_stop_sign(img)
     detected = stop_sign_detected[0]
-    x_diff = stop_sign_detected[3] - stop_sign_detected[1]
-    y_diff = stop_sign_detected[4] - stop_sign_detected[2]
     return detected
-#, x_diff, y_diff
 seen_stop = False
+def stop_sign_action():
+    global seen_stop
+    if stop_sign_detection():
+        seen_stop = True
+    if seen_stop and not stop_sign_detection():
+        print("stopping")
+        control.set_cmd_vel(0.0, 0.0, 3)
+        time.sleep(3)
+        seen_stop = False
 try:
     if challengeLevel == 0:
         while rclpy.ok():
@@ -79,13 +85,7 @@ try:
             rclpy.spin_once(robot, timeout_sec=0.1)
             time.sleep(0.1)
             # Write your solution here for challenge level 2
-            if stop_sign_detection():
-                seen_stop = True
-            if seen_stop and not stop_sign_detection():
-                print("stopping")
-                control.set_cmd_vel(0.0, 0.0, 3)
-                time.sleep(3)
-                seen_stop = False
+            stop_sign_action()
 
             
     if challengeLevel == 3:
